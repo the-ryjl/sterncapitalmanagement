@@ -11,23 +11,23 @@
 <meta property="og:title" content="Stern Capital Management | NYU Stern's hedge fund club">
 <meta property="og:description" content="Stern Capital Management is NYU Stern's hedge fund club: a student-run long/short Technology portfolio, weekly meetings and a speaker series with investors and bankers.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/favicon.ico?v=blue">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=blue">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a fund's client portal, plain and exact; the club's facts stated, not sold.
-   IDEA: an IBKR-style account screen: hairline grids, summary tiles, one navy accent.
+   IDEA: an IBKR-style account screen: hairline grids, summary tiles, one red accent.
    PICTURE: the portfolio card and performance chart.
-   COLOUR and TYPE: white ground, ink type, SCM navy accents; Figtree throughout, tabular figures.
-   LAYOUT: one page, six views on hash routes (#home #portfolios #programs #events #team #join), full-width column, ink band for the meeting time. */
+   COLOUR and TYPE: white ground, ink type, SCM blue (#1A4CD8) for the up-tick, links and actions; red only for losses; Figtree throughout, tabular figures.
+   LAYOUT: one page, seven views on hash routes (#home #portfolios #research #programs #events #team #join), full-width column, ink band for the meeting time. */
 :root{color-scheme:light;
 --bg:#FCFCFD;--surface:#FFFFFF;--panel:#F4F5F7;
 --line:#E3E6EA;--line2:#C9CDD3;--ink:#121417;
---ink2:#4B5058;--mute:#5F6670;--accent:#172132;
---gain:#0F7A45;--gainbg:#E8F4EE;
+--ink2:#4B5058;--mute:#5F6670;--red:#D81222;--redtx:#C4101F;--brand:#1A4CD8;--brandtx:#1A4CD8;--brandlt:#8FB0FF;
+--gain:#0F7A45;--gainbg:#E8F4EE;--lossbg:#FFF4F5;
 --band:#121417;--bench:#8A9099}
 .firms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 @media (max-width:1000px){.firms{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -49,7 +49,7 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Figtree',Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-a{color:var(--accent-text,var(--accent))}
+a{color:var(--brandtx)}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.08}
 p{margin:0}
 .wrap{max-width:1680px;margin:0 auto;padding-inline:clamp(16px,4vw,72px)}
@@ -57,15 +57,19 @@ p{margin:0}
 .preview .wrap{padding-block:8px}
 header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:12px}
-.logo img{display:block;max-width:100%;height:auto}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.mark{display:flex;align-items:flex-start;gap:3px}
+.mark b{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:.9}
+.logo .sep{width:1px;height:26px;background:var(--line2)}
+.logo .name{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
 .nav{display:flex;align-items:center;gap:4px 26px;font-size:15px;font-weight:600;overflow-x:auto}
 .nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
-.nav a[aria-current=page]{border-bottom-color:var(--accent)}
-.nav a.join{padding:11px 20px;background:var(--accent);color:#fff;border:0;font-weight:700}
+.nav a[aria-current=page]{border-bottom-color:var(--brand)}
+.nav a.join{padding:11px 20px;background:var(--brand);color:#fff;border:0;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:700 16px 'Figtree',Arial,sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .btn.out{background:transparent;color:var(--ink)}
-.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
-button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .view{animation:fade .25s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
@@ -77,9 +81,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .card{background:var(--surface);border:1px solid var(--line)}
 .chip{display:inline-block;padding:3px 9px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-[data-view="portfolios"]{--accent:#D81222;--accent-text:#C4101F}
-.chip.long{background:var(--gainbg);color:var(--gain)}.chip.short{background:#FFF4F5;color:#C4101F}.chip.upd{background:var(--panel);color:var(--ink2)}
-.pos{color:var(--gain)}.neg{color:var(--accent-text,var(--accent))}
+.chip.long{background:var(--gainbg);color:var(--gain)}.chip.short{background:var(--lossbg);color:var(--redtx)}.chip.upd{background:var(--panel);color:var(--ink2)}
+.pos{color:var(--gain)}.neg{color:var(--redtx)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
 .hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .hero .lead{margin-top:20px}
@@ -92,7 +95,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .note{font-size:13px;color:var(--mute);line-height:1.5}
 .band{background:var(--band);color:#fff}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-block:32px}
-.band .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.band .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brandlt)}
 .band .big{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.01em}
 .band .sub{color:#C9CDD3;font-size:15px}
 .band .btn.out{color:#fff;border-color:#fff}
@@ -125,9 +128,18 @@ td.d{white-space:nowrap;font-weight:600}
 .lg{display:flex;align-items:center;gap:8px;min-height:36px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .lg:disabled{cursor:default;opacity:1}.lg[aria-pressed=false]{opacity:.35}.lg[aria-pressed=false] b{visibility:hidden}
 .legend i{display:inline-block;width:18px;height:0;border-top:3px solid}
-.rng{display:flex;gap:2px}
-.rng button{min-height:40px;min-width:44px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:600 13px 'Figtree',Arial,sans-serif;cursor:pointer}
-.rng button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.rng{display:flex;flex-wrap:wrap;gap:2px}
+.rng button{min-height:40px;min-width:44px;padding:0 6px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:600 14px 'Figtree',Arial,sans-serif;cursor:pointer}
+.rng button:hover:not(:disabled){color:var(--ink)}
+.rng button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brand);font-weight:700}
+.rng button:disabled{color:var(--line2);cursor:default}
+.tmap{position:relative;height:clamp(340px,34vw,480px);margin:16px 20px 12px}
+.tm{position:absolute;border:2px solid var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow:hidden;padding:4px;line-height:1.1;cursor:default}
+.tm b{font-weight:800;letter-spacing:-.01em;white-space:nowrap}.tm span{font-weight:600;opacity:.85;white-space:nowrap}
+.tm.cash{background:repeating-linear-gradient(135deg,var(--panel) 0 10px,#ECEEF1 10px 20px);color:var(--ink2)}
+.tm-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:0 20px 18px;font-size:13px;color:var(--mute)}
+.tm-key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.more{display:block;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;font:700 14px 'Figtree',Arial,sans-serif;color:var(--brandtx);cursor:pointer}
 .fig{position:relative;height:300px;margin:12px 20px 16px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mute);font-size:15px;border:1px dashed var(--line2)}
@@ -169,24 +181,22 @@ details.loader summary{cursor:pointer;padding:16px 20px;font-weight:700;min-heig
 @media (max-width:640px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
 .person{display:flex;flex-direction:column;gap:14px;min-width:0}
 .duo{padding-block:clamp(96px,9vw,144px) 80px}
-.senior-advisors{padding-top:0}
 .duo-adv{margin-top:56px}
 .duo-link{display:inline-block;margin-top:20px;font-weight:700;text-decoration:none}
 .vsep{display:none}
 @media (min-width:1241px){
  /* One column per board member (--n, set from EXEC). Bottom row uses the same columns:
-    PMs in 1-2, divider in 3, advisors in 4-6. Re-check these slots if the PM or advisor count changes. */
- #exec,#seniorAdvisors{grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}
+    PM in 1, divider in 2, advisors in 3-6. Re-check these slots if the PM or advisor count changes. */
+ #exec{grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}
  .duo{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));column-gap:20px}
  .duo-pm,.duo-adv,.duo .people{display:contents}
  .duo .sec-h{align-self:end}
- .duo-pm>.sec-h{grid-column:1/3;grid-row:1}
+ .duo-pm>.sec-h{grid-column:1;grid-row:1}
  #pms>:nth-child(1){grid-column:1;grid-row:2}
- #pms>:nth-child(2){grid-column:2;grid-row:2}
- .duo-link{grid-column:1/3;grid-row:3;justify-self:start}
- .vsep{display:block;grid-column:3;grid-row:1/4;justify-self:center;width:1px;background:var(--line2)}
- .duo-adv>.sec-h{grid-column:4/-1;grid-row:1}
- #advisors>:nth-child(1){grid-column:4;grid-row:2} #advisors>:nth-child(2){grid-column:5;grid-row:2} #advisors>:nth-child(3){grid-column:6;grid-row:2}
+ .duo-link{grid-column:1;grid-row:3}
+ .vsep{display:block;grid-column:2;grid-row:1/4;justify-self:center;width:1px;background:var(--line2)}
+ .duo-adv>.sec-h{grid-column:3/-1;grid-row:1}
+ #advisors>:nth-child(1){grid-column:3;grid-row:2} #advisors>:nth-child(2){grid-column:4;grid-row:2} #advisors>:nth-child(3){grid-column:5;grid-row:2} #advisors>:nth-child(4){grid-column:6;grid-row:2}
 }
 .av{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:clamp(30px,2.6vw,42px);font-weight:700;letter-spacing:-.02em;color:#B9BEC6}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
@@ -195,16 +205,35 @@ details.loader summary{cursor:pointer;padding:16px 20px;font-weight:700;min-heig
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px}
 .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
 .progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.rfilter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.rcard2{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:border-color .15s}
+a.rcard2:hover{border-color:var(--ink)}
+.rtop{background:var(--panel);border-bottom:1px solid var(--line);height:168px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative}
+.rtop b{font-size:clamp(46px,4.4vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.rmark{display:flex;align-items:flex-start;gap:6px}.rmark svg{margin-top:6px;flex:none}
+.rtop .ex{position:absolute;left:18px;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.rbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rbody h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.rbody p{color:var(--ink2);font-size:15px}
+.rmeta{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;color:var(--mute)}
+.rmeta .go{font-weight:700;color:var(--brandtx)}
+.rempty{background:var(--surface);border:1px dashed var(--line2);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.rempty h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.rempty ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rempty li{display:flex;gap:12px;align-items:baseline;color:var(--ink2)}.rempty li b{color:var(--ink);min-width:7.5em}
+@media (max-width:800px){.rempty{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.progs{grid-template-columns:minmax(0,1fr)}}
 .prog{background:var(--surface);border:1px solid var(--line);padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column}
 .prog-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:26px}
 .prog h2{font-size:clamp(30px,3vw,44px);margin-top:16px}
 .prog>p{margin:8px 0 16px;color:var(--ink2);font-size:17px}
 .prog .kv{grid-template-columns:120px minmax(0,1fr)}
 .prog .ctas{margin-top:auto;padding-top:28px}
-@media (max-width:900px){.progs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.prog .kv{grid-template-columns:minmax(0,1fr);gap:4px}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .steps>div{background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:6px}
-.steps b.n{color:var(--accent)}
+.steps b.n{color:var(--brandtx)}
 footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-top:24px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;padding-block:40px 28px}
 .foot .cols{display:flex;flex-wrap:wrap;gap:44px;font-size:15px}
@@ -212,8 +241,7 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 .foot .cols a{color:var(--ink);text-decoration:none}
 @media (max-width:860px){.hero,.books{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
- .bar{gap:8px}.nav{width:100%;flex-wrap:wrap;gap:4px 12px;font-size:14px;justify-content:space-between}.nav a.join{padding:10px 14px}
- .prog .kv{grid-template-columns:minmax(0,1fr);gap:4px}
+ .bar{gap:8px}.nav{width:100%;gap:4px 16px;font-size:14px;justify-content:space-between}.nav a.join{padding:10px 14px}
  .snap-row{grid-template-columns:minmax(0,1fr) 64px 64px}.snap-row .spark{display:none}.snap-row.head span:nth-child(2){display:none}
  .rrow{grid-template-columns:minmax(0,1fr)}.barrow{grid-template-columns:110px minmax(0,1fr) 54px}.kv{grid-template-columns:minmax(0,1fr)}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}
@@ -227,11 +255,14 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="Stern Capital Management, home">
-      <img src="logos/scm-full.png?v=blue" width="260" height="35" alt="">
+      <span class="mark"><b>SCM</b><svg width="11" height="9" viewBox="0 0 12 10" aria-hidden="true"><path d="M6 0 L12 10 L0 10 Z" fill="#1A4CD8"/></svg></span>
+      <span class="sep"></span>
+      <span class="name">Stern Capital<br>Management</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#home" data-to="home">Home</a>
       <a href="#portfolios" data-to="portfolios">Portfolios</a>
+      <a href="#research" data-to="research">Research</a>
       <a href="#programs" data-to="programs">Programs</a>
       <a href="#events" data-to="events">Events</a>
       <a href="#team" data-to="team">Team</a>
@@ -270,7 +301,7 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
       <span class="big">Mondays, 12:30–1:30 PM · KMC 2-100</span>
       <span class="sub">Open to everyone. Come to half of the semester's meetings and events and you're a member.</span>
     </div>
-    <a class="btn accent" href="https://mailchi.mp/d43590ee8404/website-mailing-list-signup-page">Join the mailing list</a>
+    <a class="btn brand" href="https://mailchi.mp/d43590ee8404/website-mailing-list-signup-page">Join the mailing list</a>
   </div></div>
 
   <div class="wrap sec">
@@ -302,7 +333,7 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
   </div>
 </section>
 
-<!-- PROGRAMS -->
+<!-- PORTFOLIOS -->
 <section class="view" data-view="programs" hidden>
   <div class="wrap">
     <div class="page-h"><div><h1>Programs</h1><p class="lead">Two investing programs. Analysts cover one area, pitch to the PM, and the ideas that make it go into a live book.</p></div></div>
@@ -346,7 +377,6 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
   </div>
 </section>
 
-<!-- PORTFOLIOS -->
 <section class="view" data-view="portfolios" hidden>
   <div class="wrap">
     <div class="page-h">
@@ -370,30 +400,32 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
     <div id="techView">
       <div class="kpis">
         <div class="kpi"><span class="label">Net asset value</span><span class="v" id="kNav">—</span><span class="c" id="kNavC"></span></div>
-        <div class="kpi"><span class="label">Since start</span><span class="v" id="kRet">—</span><span class="c" id="kRetC"></span></div>
+        <div class="kpi"><span class="label" id="kRetL">Return · YTD</span><span class="v" id="kRet">—</span><span class="c" id="kRetC"></span></div>
         <div class="kpi"><span class="label">Today</span><span class="v" id="kToday">—</span><span class="c" id="kTodayC"></span></div>
         <div class="kpi"><span class="label">Net exposure</span><span class="v" id="kNet">—</span><span class="c" id="kNetC"></span></div>
       </div>
 
       <div class="card" style="margin-top:20px">
-        <div class="chart-h">
-          <div class="legend" id="legend"></div>
-          <div class="rng" role="group" aria-label="Range" id="rng">
-            <button type="button" data-r="1W" aria-pressed="false">1W</button>
-            <button type="button" data-r="1M" aria-pressed="false">1M</button>
-            <button type="button" data-r="All" aria-pressed="true">Since start</button>
-          </div>
-        </div>
+        <div class="chart-h"><div class="legend" id="legend"></div><div class="rng" role="group" aria-label="Period" id="rng"></div></div>
         <div class="fig" id="chart"><div class="empty" id="chartEmpty" hidden>Not enough history to draw yet.</div></div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="book-h">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2>How the book is sized</h2><span class="note" id="tmNote"></span></div>
+          <span style="color:var(--ink2);font-size:15px">Each box is a position, sized by its share of NAV. Cash is the part of the book that isn't invested.</span>
+        </div>
+        <div class="tmap" id="tmap" role="img" aria-label="Position sizes as a share of NAV"></div>
+        <div class="tm-key" id="tmKey"></div>
       </div>
 
       <div class="mgrid">
         <div class="card">
-          <div class="book-h"><h2>Exposure</h2><span class="note">% of NAV, from current positions</span></div>
+          <div class="book-h"><h2>Exposure</h2></div>
           <div id="expRows"></div>
         </div>
         <div class="card">
-          <div class="book-h"><h2>Risk</h2><span class="note" id="riskNote"></span></div>
+          <div class="book-h"><h2>Risk</h2></div>
           <div class="scroll"><table id="riskTbl"></table></div>
         </div>
       </div>
@@ -402,7 +434,6 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
         <div class="card">
           <div class="book-h">
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2>Positions</h2><span class="note">PM: Nikita Makaed</span></div>
-            <span style="color:var(--ink2);font-size:15px">Long/short equities, run by the Tech Pod.</span>
           </div>
           <div class="scroll"><table class="stack">
             <thead><tr><th>Ticker</th><th>Side</th><th>Sector</th><th>Opened</th><th class="n">% of NAV</th><th class="n">P&amp;L</th><th class="n">Today</th></tr></thead>
@@ -414,6 +445,17 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
           <div class="bars" id="bars"></div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="book-h">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2>Biggest winners, closed positions</h2><span class="note" id="closedNote"></span></div>
+        </div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Ticker</th><th>Side</th><th>Opened</th><th>Closed</th><th class="n">Shares</th><th class="n">Avg entry</th><th class="n">Avg exit</th><th class="n">Cost basis</th><th class="n">P&amp;L</th><th class="n">Return</th></tr></thead>
+          <tbody id="closedBody"></tbody>
+        </table></div>
+        <button type="button" class="more" id="closedMore" hidden></button>
+      </div>
     </div>
 
     <div class="sec" style="padding-bottom:0">
@@ -421,6 +463,30 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
       <div class="two">
         <div><h3 style="font-size:19px">Technology: depth before breadth</h3><p style="margin-top:8px;color:var(--ink2)">Each analyst owns one subsector with no overlap: software, fintech &amp; payments, internet, semiconductors, media, digital infrastructure. As the pod grows, big subsectors become teams without changing the structure.</p></div>
         <div><h3 style="font-size:19px">Fixed Income &amp; Credit: beat the AGG</h3><p style="margin-top:8px;color:var(--ink2)">Every rates and credit call, from investment grade through distressed, will be measured against the Bloomberg U.S. Aggregate, tracked daily with AGG.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="view" data-view="research" hidden>
+  <div class="wrap">
+    <div class="page-h"><div><h1>Research</h1><p class="lead">Write-ups from the pods: the pitches behind positions in the book, earnings notes and post-mortems on closed trades.</p></div></div>
+    <div class="sec" style="padding-top:32px">
+      <div class="rfilter seg" role="group" aria-label="Filter research" id="rFilter" hidden></div>
+      <div class="rgrid" id="rGrid"></div>
+      <div class="rempty" id="rEmpty" hidden>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="label">Coming soon</span>
+          <h2>The first write-ups are in progress.</h2>
+          <p style="color:var(--ink2)">Every published report will live here as a PDF, tagged by pod and by side. The mailing list hears first when one goes up.</p>
+          <div class="ctas" style="margin-top:8px"><a class="btn brand" href="https://mailchi.mp/d43590ee8404/website-mailing-list-signup-page">Join the mailing list</a><a class="btn out" href="#portfolios">See the book</a></div>
+        </div>
+        <ul>
+          <li><b>Pitches</b><span>The full case for a long or short, with the variant view and what would prove it wrong.</span></li>
+          <li><b>Earnings notes</b><span>What changed in the quarter and what we did about it.</span></li>
+          <li><b>Post-mortems</b><span>Closed positions, what worked and what didn't.</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -436,10 +502,10 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
       <p class="note" id="firmsMore" style="margin-top:12px"></p>
     </div>
     <div class="sec" style="padding-top:0">
-      <div class="sec-h"><h2>Coming Up</h2></div>
+      <div class="sec-h"><h2>Coming up</h2></div>
       <div class="two">
-        <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:6px"><span class="label">Every week</span><b style="font-size:22px">General Meeting</b><span style="color:var(--ink2)">Mondays, 12:30–1:30 PM · KMC 2-100</span></div>
-        <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:6px"><span class="label">Spring 2027</span><b style="font-size:22px">Speaker Series</b><span style="color:var(--ink2)">Dates go here as speakers confirm. The mailing list hears first.</span><a href="https://mailchi.mp/d43590ee8404/website-mailing-list-signup-page" style="font-weight:700;text-decoration:none;margin-top:4px">Join the mailing list →</a></div>
+        <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:6px"><span class="label">Every week</span><b style="font-size:22px">General meeting</b><span style="color:var(--ink2)">Mondays, 12:30–1:30 PM · KMC 2-100</span></div>
+        <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:6px"><span class="label">Spring 2027</span><b style="font-size:22px">Speaker series</b><span style="color:var(--ink2)">Dates go here as speakers confirm. The mailing list hears first.</span><a href="https://mailchi.mp/d43590ee8404/website-mailing-list-signup-page" style="font-weight:700;text-decoration:none;margin-top:4px">Join the mailing list →</a></div>
       </div>
     </div>
     <div id="pastEvents"></div>
@@ -450,32 +516,28 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 <section class="view" data-view="team" hidden>
   <div class="wrap">
     <div class="page-h">
-      <div><h1>SCM Team</h1><p class="lead">Executive board, portfolio managers, faculty advisors and senior advisors.</p></div>
+      <div><h1>SCM Executive Board</h1><p class="lead">Executive board, portfolio managers and faculty advisors.</p></div>
       <div class="card" style="padding:20px 22px;max-width:440px;display:flex;flex-direction:column;gap:12px">
         <span>Want 15 minutes with a board member about joining, recruiting or meetings?</span>
-        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a class="btn accent" href="mailto:scm@stern.nyu.edu?subject=Coffee%20chat">Request a coffee chat</a><span class="note">scm@stern.nyu.edu</span></span>
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a class="btn brand" href="mailto:scm@stern.nyu.edu?subject=Coffee%20chat">Request a coffee chat</a><span class="note">scm@stern.nyu.edu</span></span>
       </div>
     </div>
     <div class="sec" style="padding-top:36px;padding-bottom:0">
-      <div class="sec-h exec-h" id="execH"><h2>Executive Board</h2></div>
+      <div class="sec-h exec-h" id="execH"><h2>Executive board</h2></div>
       <div class="people" id="exec"></div>
     </div>
     <div class="duo">
       <div class="duo-pm">
-        <div class="sec-h"><h2>Portfolio Managers</h2></div>
+        <div class="sec-h"><h2>Portfolio managers</h2></div>
         <div class="people" id="pms"></div>
         <a class="duo-link" href="#portfolios">See the book →</a>
       </div>
       <span class="vsep" aria-hidden="true"></span>
       <div class="duo-adv">
-        <div class="sec-h"><h2>Advisory Board</h2></div>
+        <div class="sec-h"><h2>Advisory board</h2></div>
         <div class="people" id="advisors"></div>
       </div>
     </div>
-    <section class="sec senior-advisors" aria-labelledby="seniorAdvisorsHeading">
-      <div class="sec-h"><h2 id="seniorAdvisorsHeading">Senior Advisors</h2></div>
-      <div class="people" id="seniorAdvisors"></div>
-    </section>
   </div>
 </section>
 
@@ -493,7 +555,7 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
     </div>
 
     <div class="sec" style="padding-top:0">
-      <div class="sec-h"><h2>2. Analyst Program</h2><span class="note">Questions: scm@stern.nyu.edu</span></div>
+      <div class="sec-h"><h2>2. Analyst Program</h2><a href="#programs">See both programs →</a></div>
       <div class="two">
         <div style="display:flex;flex-direction:column;gap:18px">
           <div><h3 style="font-size:19px">Technology pod</h3><p style="margin-top:6px;color:var(--ink2)">Long/short equity. You own one subsector and pitch it: lead with the variant view, not the company description.</p></div>
@@ -527,11 +589,11 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 <footer class="foot">
   <div class="wrap">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:440px">
-      <img src="logos/scm-header.png?v=blue" width="115" height="40" alt="">
+      <span class="mark"><b style="font-size:36px">SCM</b><svg width="13" height="11" viewBox="0 0 12 10" aria-hidden="true"><path d="M6 0 L12 10 L0 10 Z" fill="#1A4CD8"/></svg></span>
       <span class="note">Stern Capital Management is a student organization at NYU Stern, not an investment adviser. Nothing on this site is investment advice.</span>
     </div>
     <div class="cols">
-      <div><span class="label">Site</span><a href="#home">Home</a><a href="#portfolios">Portfolios</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#team">Team</a><a href="#join">Join</a></div>
+      <div><span class="label">Site</span><a href="#home">Home</a><a href="#portfolios">Portfolios</a><a href="#research">Research</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#team">Team</a><a href="#join">Join</a></div>
       <div><span class="label">Follow</span><a href="https://x.com/scmnyu">X</a><a href="https://www.linkedin.com/company/stern-capital-management-nyu/">LinkedIn</a><a href="https://www.instagram.com/sterncapitalmanagement/">Instagram</a><span class="note">scm@stern.nyu.edu</span></div>
     </div>
   </div>
@@ -545,12 +607,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
    The page then reads the SCM Tech Pod Book sheet every 60 seconds. If it can't reach Google, it shows the snapshot below. */
 const SHEET_PUB='https://docs.google.com/spreadsheets/d/e/2PACX-1vSpeW75ngF_1O9eFdZlDOznzw25czIdd5tHpzkk94S0y8U2vesr9NpD8cK0mLvZUl7g5JbAM3LRlBao/pubhtml';
 const GIDS={dash:0,trades:101,pos:102,prices:103,settings:106,history:107}; /* History = daily closes since the start date; Prices = rolling 1 year (fallback) */
-const SNAP={"asOf": "2026-11-23T13:54:00-05:00", "dash": "SCM Tech Pod\nBuilt from the Trade Log and live Google Finance prices. Nothing on this tab is typed in.\nBook,$,% of NAV\nNet asset value,\"$1,035,269\"\nStarting capital,\"$1,000,000\"\nReturn since start,3.53%\nToday's P&L,\"$8,555\",0.8%\nFree cash (NAV minus longs and shorts),\"$644,055\",62.2%\nExposure\nLong market value,\"$283,587\",27.4%\nShort market value,\"($107,627)\",(10.4%)\nGross exposure,\"$391,214\",37.8%\nNet exposure,\"$175,960\",17.0%\nBeta-adjusted net,\"$191,629\",18.5%\nPositions\nLong positions,5\nShort positions,4\nUnrealized P&L,\"$31,909\",3.1%\nTotal P&L since start,\"$35,269\",3.5%\n", "settings": "Setting,Value,Notes\nStarting capital,\"$1,000,000\",\nStart date,10/23/2026,\nBenchmark,SPY,\nSecond benchmark,QQQ,\nBenchmark price (auto),721.33\nBenchmark change today (auto),4.57%\nSecond benchmark price (auto),649.53\nSecond benchmark change today (auto),6.75%\n", "pos": "Ticker,Side,Company,Sector,Analyst,Net Shares,Avg Cost,Current Price,Market Value,% of NAV,P&L $,P&L %,Today %,Today $,Beta (1y daily vs benchmark),52w High,52w Low,% Off 52w High,Avg Volume (3m),% of ADV,Price Target,To Target,Currency,FX to USD\nCASH,Cash,Cash incl. short sale proceeds (not free cash),,,,,,\"$859,309\",83.00%\nAPP,Long,AppLovin,Information Technology,,100,$270.35,$370.67,\"$37,067\",3.58%,\"$10,032\",37.11%,6.43%,\"$2,239\",1.37,$738.01,$225.19,(49.8%),\"5,143,435\",0.00%,,,USD,1.0000\nBIT:DLG,Long,De'Longhi,Consumer Discretionary,,400,$50.99,$50.29,\"$20,118\",1.94%,($280),(1.37%),1.09%,$217,0.60,$53.89,$31.02,(6.7%),\"188,575\",0.21%,,,EUR,1.0891\nSE,Long,Sea Limited,Consumer Discretionary,,500,$66.98,$65.45,\"$32,725\",3.16%,($765),(2.28%),4.50%,$640,1.31,$148.26,$62.39,(55.9%),\"7,964,679\",0.01%,,,USD,1.0000\nUNH,Long,UnitedHealth Group,Health Care,,135,$369.22,$333.76,\"$45,058\",4.35%,\"($4,787)\",(9.60%),(1.79%),($462),0.33,$461.62,$255.97,(27.7%),\"6,859,097\",0.00%,,,USD,1.0000\nVIK,Long,Viking Holdings,Consumer Discretionary,,1500,$82.09,$99.08,\"$148,620\",14.36%,\"$25,485\",20.70%,5.38%,\"$7,588\",1.54,$110.09,$62.67,(10.0%),\"4,283,721\",0.04%,,,USD,1.0000\nCRWV,Short,CoreWeave,Information Technology,,-400,$48.02,$47.45,\"($18,980)\",(1.83%),$228,1.19%,20.10%,$228,3.48,$138.25,$40.58,(65.7%),\"71,083,643\",0.00%,,,USD,1.0000\nDUOL,Short,Duolingo,Consumer Discretionary,,-200,$153.22,$146.31,\"($29,262)\",(2.83%),\"$1,382\",4.51%,0.89%,($171),0.73,$213.37,$87.89,(31.4%),\"1,408,795\",0.01%,,,USD,1.0000\nFIG,Short,Figma,Information Technology,,-2000,$17.07,$17.07,\"($34,140)\",(3.30%),-,-,8.24%,\"($1,209)\",1.30,$40.28,$15.71,(57.6%),\"11,689,035\",0.02%,,,USD,1.0000\nPINS,Short,Pinterest,Communication Services,,-1500,$17.24,$16.83,\"($25,245)\",(2.44%),$615,2.38%,3.06%,($515),1.02,$27.96,$13.84,(39.8%),\"12,956,129\",0.01%,,,USD,1.0000\n", "trades": "Ticker,Action,Shares,Fill Price,Total $ (optional),Date,Analyst,Notes,Amount (auto),Signed Shares (auto),Cash Flow (auto),Position After (auto)\nVIK,Buy,1300,$82.09,,10/23/2026,,,\"$106,717.00\",1300,\"($106,717.00)\",\"1,300.\"\nVIK,Buy,200,$82.09,,10/23/2026,,,\"$16,418.00\",200,\"($16,418.00)\",\"1,500.\"\nSNAP,Short,6000,$5.95,,11/4/2026,,,\"$35,700.00\",-6000,\"$35,700.00\",\"(6,000.)\"\nAPP,Buy,100,$270.35,,11/4/2026,,,\"$27,035.00\",100,\"($27,035.00)\",100.\nFIG,Short,1500,$22.23,,11/4/2026,,,\"$33,345.00\",-1500,\"$33,345.00\",\"(1,500.)\"\nFIG,Cover,1500,$19.08,,11/5/2026,,,\"$28,620.00\",1500,\"($28,620.00)\",-\nFIG,Buy,1500,$19.01,,11/5/2026,,,\"$28,515.00\",1500,\"($28,515.00)\",\"1,500.\"\nFIG,Buy,1500,$18.96,,11/5/2026,,,\"$28,440.00\",1500,\"($28,440.00)\",\"3,000.\"\nFIG,Sell,3000,$18.86,,11/5/2026,,,\"$56,580.00\",-3000,\"$56,580.00\",-\nSNAP,Cover,6000,$5.03,,11/5/2026,,,\"$30,180.00\",6000,\"($30,180.00)\",-\nNBIS,Buy,172,$116.10,,11/13/2026,,,\"$19,969.20\",172,\"($19,969.20)\",172.\nCRWV,Short,450,$48.90,,11/17/2026,,,\"$22,005.00\",-450,\"$22,005.00\",(450.)\nUNH,Buy,75,$397.52,,11/17/2026,,,\"$29,814.00\",75,\"($29,814.00)\",75.\nNBIS,Sell,172,$106.27,,11/17/2026,,,\"$18,278.44\",-172,\"$18,278.44\",-\nCRWV,Short,400,$49.44,,11/17/2026,,,\"$19,776.00\",-400,\"$19,776.00\",(850.)\nCRWV,Cover,400,$54.78,,11/17/2026,,,\"$21,912.00\",400,\"($21,912.00)\",(450.)\nCRWV,Cover,400,$54.87,,11/17/2026,,,\"$21,948.00\",400,\"($21,948.00)\",(50.)\nCRWV,Cover,50,$54.81,,11/17/2026,,,\"$2,740.50\",50,\"($2,740.50)\",-\nSE,Buy,250,$68.25,,11/19/2026,,,\"$17,062.50\",250,\"($17,062.50)\",250.\nDUOL,Short,150,$155.37,,11/19/2026,,,\"$23,305.50\",-150,\"$23,305.50\",(150.)\nPINS,Short,1000,$17.46,,11/19/2026,,,\"$17,460.00\",-1000,\"$17,460.00\",\"(1,000.)\"\nFIG,Short,1000,$16.98,,11/19/2026,,,\"$16,980.00\",-1000,\"$16,980.00\",\"(1,000.)\"\nBIT:DLG,Buy,400,$46.40,\"$20,397.85\",11/20/2026,,,\"$20,397.85\",400,\"($20,397.85)\",400.\nUNH,Buy,60,$333.85,,11/23/2026,,,\"$20,031.00\",60,\"($20,031.00)\",135.\nSE,Buy,250,$65.71,,11/23/2026,,,\"$16,427.50\",250,\"($16,427.50)\",500.\nFIG,Short,1000,$17.16,,11/23/2026,,,\"$17,160.00\",-1000,\"$17,160.00\",\"(2,000.)\"\nDUOL,Short,50,$146.77,,11/23/2026,,,\"$7,338.50\",-50,\"$7,338.50\",(200.)\nPINS,Short,500,$16.80,,11/23/2026,,,\"$8,400.00\",-500,\"$8,400.00\",\"(1,500.)\"\nCRWV,Short,400,$48.02,,11/23/2026,,,\"$19,208.00\",-400,\"$19,208.00\",(400.)\n", "prices": "Date,SPY,QQQ,VIK,SNAP,APP,FIG,NBIS,CRWV,UNH,SE,DUOL,PINS,BIT:DLG\n10/22/2026,763.96,704.47,85.00,6.35,264.28,24.10,159.17,55.60,424.98,75.69,141.39,22.93,42.94\n10/23/2026,759.97,704.40,82.24,6.34,260.25,24.64,158.74,54.24,418.09,74.63,143.04,22.32,40.80\n10/26/2026,765.37,712.20,84.68,6.34,260.74,23.52,153.27,55.19,410.70,74.01,138.60,21.23,42.08\n10/27/2026,769.66,721.25,85.41,6.08,262.82,22.98,170.47,59.57,410.39,74.73,141.31,20.58,42.40\n10/28/2026,772.31,725.61,86.50,5.96,259.97,23.21,182.34,63.93,407.10,75.18,135.21,20.92,42.82\n10/29/2026,769.36,715.34,89.53,5.68,254.91,22.32,171.99,60.74,410.91,76.55,136.39,19.92,43.22\n10/30/2026,755.72,690.49,87.47,5.34,228.50,21.65,154.14,54.87,406.97,74.24,131.59,19.36,43.38\n11/2/2026,752.10,681.09,87.06,5.45,228.85,22.20,141.39,50.15,400.44,75.48,135.27,20.31,44.20\n11/3/2026,754.35,685.28,85.84,5.59,245.51,21.03,151.64,53.74,404.44,76.77,128.00,20.36,43.94\n11/4/2026,766.81,691.95,91.17,5.92,271.75,22.13,141.52,48.42,409.38,80.19,161.27,21.22,44.84\n11/5/2026,733.00,647.05,86.16,5.09,356.10,18.44,120.37,43.66,395.72,75.63,157.02,19.79,45.32\n11/6/2026,735.29,656.10,87.48,4.96,391.22,18.81,129.49,46.40,394.15,75.73,160.42,18.96,45.32\n11/9/2026,752.69,679.35,87.17,5.05,410.00,19.40,141.45,48.98,397.62,77.96,154.25,19.06,45.86\n11/10/2026,749.92,674.76,88.07,5.00,395.51,18.63,134.00,48.73,405.12,76.80,156.67,18.95,46.34\n11/11/2026,759.81,690.38,90.06,5.34,404.77,18.97,154.69,60.77,402.94,73.99,164.12,19.23,47.00\n11/12/2026,757.12,688.17,88.88,5.22,393.68,18.92,128.64,56.60,405.13,74.52,157.42,19.12,47.46\n11/13/2026,754.37,679.89,89.87,5.26,409.10,19.45,115.88,53.13,407.46,75.36,165.31,19.15,47.40\n11/16/2026,739.95,661.75,90.28,5.09,415.22,19.41,107.13,49.88,412.02,71.63,168.75,18.42,46.80\n11/17/2026,732.44,656.95,94.28,5.50,398.94,18.18,106.04,49.89,389.68,69.44,160.08,18.07,46.70\n11/18/2026,730.20,659.51,100.37,5.44,390.91,17.33,106.96,47.83,349.91,68.60,160.29,17.69,46.74\n11/19/2026,715.87,645.04,95.00,5.12,379.02,16.26,96.92,44.91,330.48,65.94,149.38,16.89,47.06\n11/20/2026,689.81,608.45,94.02,4.55,348.29,15.77,81.31,39.51,339.85,62.63,145.02,16.33,45.68\n"};
+const SNAP={"asOf": "2026-12-08T17:10:00-05:00", "dash": "SCM Tech Pod\nBuilt from the Trade Log and live Google Finance prices. Nothing on this tab is typed in.\nBook,$,% of NAV\nNet asset value,\"$1,045,006\"\nStarting capital,\"$1,000,000\"\nReturn since start,4.50%\nToday's P&L,\"$7,162\",0.7%\nFree cash (NAV minus longs and shorts),\"$553,813\",53.0%\nExposure\nLong market value,\"$362,253\",34.7%\nShort market value,\"($128,940)\",(12.3%)\nGross exposure,\"$491,193\",47.0%\nNet exposure,\"$233,313\",22.3%\nBeta-adjusted net,\"$290,197\",27.8%\nPositions\nLong positions,6\nShort positions,3\nUnrealized P&L,\"$38,752\",3.7%\nTotal P&L since start,\"$45,006\",4.5%\n\nCash\nAccount balance (starting capital + realized P&L),\"$1,006,253\",96.3%\nCash in use (longs + shorts),\"$491,193\",47.0%\nRealized P&L (closed trades),\"$6,253\",0.6%\nAvailable cash,\"$553,813\",53.0%\n", "settings": "Setting,Value,Notes\nStarting capital,\"$1,000,000\",\nStart date,10/23/2026,\nBenchmark,SPY,\nSecond benchmark,QQQ,\n\"Single long, max % of NAV\",15%\n\"Single short, max % of NAV\",8%\n\"Top five positions (gross), max % of NAV\",45%\nBenchmark price (auto),724.36\nBenchmark change today (auto),0.45%\nSecond benchmark price (auto),649.73\nSecond benchmark change today (auto),0.86%\n", "pos": "Ticker,Side,Company,Sector,Analyst,Net Shares,Avg Cost,Current Price,Market Value,% of NAV,P&L $,P&L %,Today %,Today $,Beta (1y daily vs benchmark),52w High,52w Low,% Off 52w High,Avg Volume (3m),% of ADV,Price Target,To Target,Currency,FX to USD\nCASH,Cash,Cash incl. short sale proceeds (not free cash),,,,,,\"$811,693\",77.67%\nAPP,Long,AppLovin,Information Technology,,100,$270.35,$433.38,\"$43,338\",4.15%,\"$16,303\",60.30%,11.40%,\"$4,435\",1.39,$738.01,$225.19,(41.3%),\"5,664,546\",0.00%,,,USD,1.0000\nBIT:DLG,Long,De'Longhi,Consumer Discretionary,,600,$50.91,$51.67,\"$31,003\",2.97%,$457,1.50%,(1.49%),($469),0.57,$53.76,$30.94,(3.9%),\"167,679\",0.36%,,,EUR,1.0865\nNU,Long,Nu Holdings,Financials,,2100,$11.95,$12.01,\"$25,221\",2.41%,$126,0.50%,(0.58%),$126,1.29,$18.98,$11.20,(36.7%),\"79,037,029\",0.00%,,,USD,1.0000\nSE,Long,Sea Limited,Consumer Discretionary,,700,$67.70,$73.40,\"$51,380\",4.92%,\"$3,990\",8.42%,3.88%,\"$2,151\",1.21,$148.26,$62.39,(50.5%),\"7,230,661\",0.01%,,,USD,1.0000\nUNH,Long,UnitedHealth Group,Health Care,,165,$365.05,$361.58,\"$59,661\",5.71%,($573),(0.95%),0.83%,$491,0.26,$461.62,$255.97,(21.7%),\"6,895,490\",0.00%,,,USD,1.0000\nVIK,Long,Viking Holdings,Consumer Discretionary,,1500,$82.09,$101.10,\"$151,650\",14.51%,\"$28,515\",23.16%,1.00%,\"$1,501\",1.51,$110.09,$65.65,(8.2%),\"4,660,036\",0.03%,,,USD,1.0000\nDUOL,Short,Duolingo,Consumer Discretionary,,-200,$153.22,$165.65,\"($33,130)\",(3.17%),\"($2,486)\",(8.11%),1.68%,($547),0.60,$213.37,$87.89,(22.4%),\"1,454,712\",0.01%,,,USD,1.0000\nFIG,Short,Figma,Information Technology,,-2000,$17.07,$17.62,\"($35,240)\",(3.37%),\"($1,100)\",(3.22%),2.14%,($738),1.31,$40.28,$15.71,(56.3%),\"11,621,863\",0.02%,,,USD,1.0000\nPINS,Short,Pinterest,Communication Services,,-3000,$18.03,$20.19,\"($60,570)\",(5.80%),\"($6,480)\",(11.98%),(0.35%),$213,1.01,$27.96,$13.84,(27.8%),\"15,147,944\",0.02%,,,USD,1.0000\n", "trades": "Ticker,Action,Shares,Fill Price,Total $ (optional),Date,Analyst,Notes,Amount (auto),Signed Shares (auto),Cash Flow (auto),Position After (auto)\nVIK,Buy,1300,$82.09,,10/23/2026,,,\"$106,717.00\",1300,\"($106,717.00)\",\"1,300.\"\nVIK,Buy,200,$82.09,,10/23/2026,,,\"$16,418.00\",200,\"($16,418.00)\",\"1,500.\"\nSNAP,Short,6000,$5.95,,11/4/2026,,,\"$35,700.00\",-6000,\"$35,700.00\",\"(6,000.)\"\nAPP,Buy,100,$270.35,,11/4/2026,,,\"$27,035.00\",100,\"($27,035.00)\",100.\nFIG,Short,1500,$22.23,,11/4/2026,,,\"$33,345.00\",-1500,\"$33,345.00\",\"(1,500.)\"\nFIG,Cover,1500,$19.08,,11/5/2026,,,\"$28,620.00\",1500,\"($28,620.00)\",-\nFIG,Buy,1500,$19.01,,11/5/2026,,,\"$28,515.00\",1500,\"($28,515.00)\",\"1,500.\"\nFIG,Buy,1500,$18.96,,11/5/2026,,,\"$28,440.00\",1500,\"($28,440.00)\",\"3,000.\"\nFIG,Sell,3000,$18.86,,11/5/2026,,,\"$56,580.00\",-3000,\"$56,580.00\",-\nSNAP,Cover,6000,$5.03,,11/5/2026,,,\"$30,180.00\",6000,\"($30,180.00)\",-\nNBIS,Buy,172,$116.10,,11/13/2026,,,\"$19,969.20\",172,\"($19,969.20)\",172.\nCRWV,Short,450,$48.90,,11/17/2026,,,\"$22,005.00\",-450,\"$22,005.00\",(450.)\nUNH,Buy,75,$397.52,,11/17/2026,,,\"$29,814.00\",75,\"($29,814.00)\",75.\nNBIS,Sell,172,$106.27,,11/17/2026,,,\"$18,278.44\",-172,\"$18,278.44\",-\nCRWV,Short,400,$49.44,,11/17/2026,,,\"$19,776.00\",-400,\"$19,776.00\",(850.)\nCRWV,Cover,400,$54.78,,11/17/2026,,,\"$21,912.00\",400,\"($21,912.00)\",(450.)\nCRWV,Cover,400,$54.87,,11/17/2026,,,\"$21,948.00\",400,\"($21,948.00)\",(50.)\nCRWV,Cover,50,$54.81,,11/17/2026,,,\"$2,740.50\",50,\"($2,740.50)\",-\nSE,Buy,250,$68.25,,11/19/2026,,,\"$17,062.50\",250,\"($17,062.50)\",250.\nDUOL,Short,150,$155.37,,11/19/2026,,,\"$23,305.50\",-150,\"$23,305.50\",(150.)\nPINS,Short,1000,$17.46,,11/19/2026,,,\"$17,460.00\",-1000,\"$17,460.00\",\"(1,000.)\"\nFIG,Short,1000,$16.98,,11/19/2026,,,\"$16,980.00\",-1000,\"$16,980.00\",\"(1,000.)\"\nBIT:DLG,Buy,400,$46.40,\"$20,397.85\",11/20/2026,,,\"$20,397.85\",400,\"($20,397.85)\",400.\nUNH,Buy,60,$333.85,,11/23/2026,,,\"$20,031.00\",60,\"($20,031.00)\",135.\nSE,Buy,250,$65.71,,11/23/2026,,,\"$16,427.50\",250,\"($16,427.50)\",500.\nFIG,Short,1000,$17.16,,11/23/2026,,,\"$17,160.00\",-1000,\"$17,160.00\",\"(2,000.)\"\nDUOL,Short,50,$146.77,,11/23/2026,,,\"$7,338.50\",-50,\"$7,338.50\",(200.)\nPINS,Short,500,$16.80,,11/23/2026,,,\"$8,400.00\",-500,\"$8,400.00\",\"(1,500.)\"\nCRWV,Short,400,$48.02,,11/23/2026,,,\"$19,208.00\",-400,\"$19,208.00\",(400.)\nPINS,Short,1500,$18.82,,11/24/2026,,,\"$28,230.00\",-1500,\"$28,230.00\",\"(3,000.)\"\nUNH,Buy,30,$346.29,,11/25/2026,,,\"$10,388.70\",30,\"($10,388.70)\",165.\nCRWV,Cover,400,$40.89,,11/25/2026,,,\"$16,356.00\",400,\"($16,356.00)\",-\nBIT:DLG,Buy,200,$46.36,\"$10,147.75\",11/27/2026,,,\"$10,147.75\",200,\"($10,147.75)\",600.\nSNOW,Buy,20,$297.80,,12/2/2026,,,\"$5,956.00\",20,\"($5,956.00)\",20.\nSE,Buy,200,$69.50,,12/8/2026,,,\"$13,900.00\",200,\"($13,900.00)\",700.\nSNOW,Sell,20,$299.87,,12/8/2026,,,\"$5,997.40\",-20,\"$5,997.40\",-\nNU,Buy,2100,$11.95,,12/8/2026,,,\"$25,095.00\",2100,\"($25,095.00)\",\"2,100.\"\n", "prices": "Date,SPY,QQQ,VIK,SNAP,APP,FIG,NBIS,CRWV,UNH,SE,DUOL,PINS,BIT:DLG,SNOW,NU\n10/22/2026,763.96,704.47,85.00,6.35,264.28,24.10,159.17,55.60,424.98,75.69,141.39,22.93,42.94,313.96,14.73\n10/23/2026,759.97,704.40,82.24,6.34,260.25,24.64,158.74,54.24,418.09,74.63,143.04,22.32,40.80,325.43,15.16\n10/26/2026,765.37,712.20,84.68,6.34,260.74,23.52,153.27,55.19,410.70,74.01,138.60,21.23,42.08,334.95,12.59\n10/27/2026,769.66,721.25,85.41,6.08,262.82,22.98,170.47,59.57,410.39,74.73,141.31,20.58,42.40,337.42,12.40\n10/28/2026,772.31,725.61,86.50,5.96,259.97,23.21,182.34,63.93,407.10,75.18,135.21,20.92,42.82,339.91,11.97\n10/29/2026,769.36,715.34,89.53,5.68,254.91,22.32,171.99,60.74,410.91,76.55,136.39,19.92,43.22,330.27,12.05\n10/30/2026,755.72,690.49,87.47,5.34,228.50,21.65,154.14,54.87,406.97,74.24,131.59,19.36,43.38,306.08,11.61\n11/2/2026,752.10,681.09,87.06,5.45,228.85,22.20,141.39,50.15,400.44,75.48,135.27,20.31,44.20,290.68,11.62\n11/3/2026,754.35,685.28,85.84,5.59,245.51,21.03,151.64,53.74,404.44,76.77,128.00,20.36,43.94,295.04,11.61\n11/4/2026,766.81,691.95,91.17,5.92,271.75,22.13,141.52,48.42,409.38,80.19,161.27,21.22,44.84,290.60,11.99\n11/5/2026,733.00,647.05,86.16,5.09,356.10,18.44,120.37,43.66,395.72,75.63,157.02,19.79,45.32,269.54,11.74\n11/6/2026,735.29,656.10,87.48,4.96,391.22,18.81,129.49,46.40,394.15,75.73,160.42,18.96,45.32,275.88,12.03\n11/9/2026,752.69,679.35,87.17,5.05,410.00,19.40,141.45,48.98,397.62,77.96,154.25,19.06,45.86,291.14,12.36\n11/10/2026,749.92,674.76,88.07,5.00,395.51,18.63,134.00,48.73,405.12,76.80,156.67,18.95,46.34,295.76,12.08\n11/11/2026,759.81,690.38,90.06,5.34,404.77,18.97,154.69,60.77,402.94,73.99,164.12,19.23,47.00,301.22,12.32\n11/12/2026,757.12,688.17,88.88,5.22,393.68,18.92,128.64,56.60,405.13,74.52,157.42,19.12,47.46,298.70,11.83\n11/13/2026,754.37,679.89,89.87,5.26,409.10,19.45,115.88,53.13,407.46,75.36,165.31,19.15,47.40,291.00,13.22\n11/16/2026,739.95,661.75,90.28,5.09,415.22,19.41,107.13,49.88,412.02,71.63,168.75,18.42,46.80,280.54,12.68\n11/17/2026,732.44,656.95,94.28,5.50,398.94,18.18,106.04,49.89,389.68,69.44,160.08,18.07,46.70,272.94,12.33\n11/18/2026,730.20,659.51,100.37,5.44,390.91,17.33,106.96,47.83,349.91,68.60,160.29,17.69,46.74,279.62,12.08\n11/19/2026,715.87,645.04,95.00,5.12,379.02,16.26,96.92,44.91,330.48,65.94,149.38,16.89,47.06,268.59,11.82\n11/20/2026,689.81,608.45,94.02,4.55,348.29,15.77,81.31,39.51,339.85,62.63,145.02,16.33,45.68,254.82,11.27\n11/23/2026,722.29,651.03,100.47,4.92,373.92,17.10,97.80,48.33,336.08,65.53,147.10,16.90,46.18,271.27,11.80\n11/24/2026,718.78,638.10,100.87,4.89,381.11,16.95,87.31,42.61,341.88,64.97,146.92,18.50,45.88,271.09,11.86\n11/25/2026,716.70,633.93,99.22,5.04,378.95,17.11,84.99,42.57,346.19,66.88,153.45,19.71,45.34,267.72,12.36\n11/27/2026,728.69,651.01,99.60,5.19,399.21,17.73,89.46,44.14,352.17,69.11,155.56,20.32,46.44,276.29,12.91\n11/30/2026,732.92,658.15,99.57,5.35,408.90,17.07,95.33,47.96,355.13,70.34,151.73,20.07,46.28,291.21,12.97\n12/1/2026,739.05,670.01,101.03,5.94,427.82,17.46,103.64,51.03,350.60,69.73,158.54,21.29,46.72,299.72,12.90\n12/2/2026,738.86,666.26,100.75,5.80,422.37,17.85,102.32,52.11,359.25,69.92,151.66,21.42,47.26,298.75,12.50\n12/3/2026,739.18,672.16,102.60,5.61,400.83,17.86,114.85,54.62,362.97,70.01,155.98,21.53,47.50,283.61,12.16\n12/4/2026,728.08,654.41,101.77,5.37,387.49,17.70,101.65,47.94,362.16,69.02,161.30,20.84,47.46,293.19,11.99\n12/7/2026,721.14,644.16,100.10,5.32,389.04,17.25,93.71,45.23,358.60,70.66,162.92,20.26,48.28,282.53,12.08\n"};
 const EVENTS=[
  ['Fall 2026','2026-11-19','Barney Wilson','Former Portfolio Manager, Janus Technology Fund','6:00 PM','KMC 3-70'],
  ['Fall 2026','2026-10-26','Matt Schiff','Senior Associate, Surveyor Capital (Citadel)','6:00 PM','KMC 3-80'],
  ['Fall 2026','2026-10-21','Andrew Zinn','Vice President, Moelis','6:30 PM','KMC 2-80'],
- ['Fall 2026','2026-10-19','Piper Sandler Info Session','With NYU Tandon BFG','6:00 PM','KMC 3-80'],
+ ['Fall 2026','2026-10-19','Piper Sandler info session','With NYU Tandon BFG','6:00 PM','KMC 3-80'],
  ['Fall 2026','2026-10-15','Adam Kurzer','Vice Chairman, Shenkman Capital Management','6:00 PM','KMC 3-70'],
  ['Spring 2026','2026-04-28','Brian Zakrocki','Managing Director, UBS','6:30 PM','KMC 5-75'],
  ['Spring 2026','2026-04-16','Joshua Sheldon','Senior PM, BlueCrest Capital Management','6:30 PM','KMC 2-60'],
@@ -569,11 +631,15 @@ const EVENTS=[
  ['Fall 2025','2025-10-06','Raj Patel','Investment Manager, Chatham Financial','12:30 PM','KMC 2-100'],
  ['Fall 2025','2025-09-15','Stanley Lee','Credit Trader, Point72','6:00 PM','KMC 5-75']];
 /* Team photos: drop a square-ish JPG into the team/ folder named after the person,
-   lowercase with dashes (e.g. team/lily-zawadskas.jpg). No photo yet = initials. */
-const EXEC=[['Ryan Lee','President'],['Mukhammad Anvarkhonov','Vice President'],['Joey Mallozzi','Vice President'],['Stacy Dinh','Secretary'],['Kylie Osborne','Treasurer'],['Lily Zawadskas','Director of Marketing']];
-const PMS=[['Nikita Makaed','PM, Equities'],['Mukhammad Anvarkhonov','PM, Fixed Income & Credit']];
-const ADVISORS=[['Matthew Richardson','Chair, Finance Department, NYU Stern'],['Jeffrey Meli','Clinical Professor of Finance, NYU Stern'],['Gygmy Gonnot','Adjunct Professor of Finance, NYU Stern']];
-const SENIOR_ADVISORS=[['Jonathan Renger','Equities, Senior Advisor'],['Antony Pfaffle','Equities, Senior Advisor']];
+   lowercase with dashes (e.g. team/lillian-zawadskas.jpg). No photo yet = initials. */
+/* RESEARCH: one entry per published report, newest first. Put the PDF in research/ and point file at it.
+   pod: 'Technology' or 'Fixed Income & Credit' · side: 'Long', 'Short' or 'Note' (earnings notes, post-mortems)
+   e.g. {date:'2027-02-10',pod:'Technology',side:'Long',ticker:'VIK',exchange:'NYSE',company:'Viking Holdings',
+         title:'Long Viking Holdings',summary:'One sentence on the thesis.',authors:'First Last, First Last',file:'research/vik-long.pdf'} */
+const RESEARCH=[];
+const EXEC=[['Ryan Lee','President'],['Mukhammad Anvarkhonov','Vice President'],['Joey Mallozzi','Vice President'],['Stacy Dinh','Secretary'],['Kylie Osborne','Treasurer'],['Lillian Zawadskas','Director of Marketing']];
+const PMS=[['Nikita Makaed','PM, Equities']]; /* add ['Mukhammad Anvarkhonov','PM, Fixed Income & Credit'] when the FIC pod starts */
+const ADVISORS=[['Matthew Richardson','Chair, Finance Department, NYU Stern'],['Jeffrey Meli','Clinical Professor of Finance, NYU Stern'],['Gygmy Gonnot','Adjunct Professor of Finance, NYU Stern'],['Jonathan Renger','Senior Advisor, NYU Stern']];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=v=>v!=null&&isFinite(v);
@@ -609,7 +675,7 @@ function build(src){
  const T=tr.slice(1).filter(r=>tg(r,'ticker')&&D(tg(r,'date'))).map(r=>{const a=String(tg(r,'action')).toLowerCase(),sh=N(tg(r,'shares'))||0;
   let ss=N(tg(r,'signed'));if(ss==null)ss=(/buy|cover/.test(a)?1:-1)*sh;let cf=N(tg(r,'cash flow'));
   if(cf==null){const tot=N(tg(r,'total'));cf=-Math.sign(ss)*(tot??sh*(N(tg(r,'fill'))||0))}
-  return{t:tg(r,'ticker').trim(),d:D(tg(r,'date')),ss,cf}});
+  return{t:tg(r,'ticker').trim(),d:D(tg(r,'date')),ss,cf,px:N(tg(r,'fill'))}});
  const open={},cur={};T.forEach(t=>{const b=cur[t.t]||0,a=b+t.ss;if(b===0&&a!==0)open[t.t]=t.d;if(a===0)delete open[t.t];cur[t.t]=a});
  P.forEach(p=>p.opened=open[p.t]||null);
  const fx={};P.forEach(p=>fx[p.t]=p.fx);
@@ -627,12 +693,31 @@ function build(src){
  const last=S[S.length-1];
  if(ok(nav)&&ad.getDay()%6!==0&&(!last||ad>last.d))S.push({d:ad,nav,b1:N(kv(set,'Benchmark price (auto)'))??(last&&last.b1),b2:N(kv(set,'Second benchmark price (auto)'))??(last&&last.b2)});
  return{asOf,live:!!src.live,cap,start,b1,b2,lim,nav,ret:ok(nav)?(nav/cap-1)*100:null,
-  today:N(kv(dash,"Today's P&L")),todayPct:N(kv(dash,"Today's P&L",2)),unreal:N(kv(dash,'Unrealized P&L')),P,S}}
+  today:N(kv(dash,"Today's P&L")),todayPct:N(kv(dash,"Today's P&L",2)),unreal:N(kv(dash,'Unrealized P&L')),P,S,C:trips(T)}}
+
+/* Closed round trips from the Trade Log: a position opens when it leaves zero and closes when it gets back to zero.
+   Adds and trims in between are averaged. USD amounts come from the cash-flow column, prices are the fills (local currency). */
+function trips(T){const open={},done=[];
+ T.forEach(t=>{let q=t.ss;const per=t.ss?Math.abs(t.cf)/Math.abs(t.ss):0,px=ok(t.px)?t.px:null;
+  while(Math.abs(q)>1e-9){let o=open[t.t];
+   if(!o)o=open[t.t]={t:t.t,side:q>0?'Long':'Short',d0:t.d,pos:0,inSh:0,inUsd:0,inPx:0,outSh:0,outUsd:0,outPx:0,noPx:false};
+   if(px==null)o.noPx=true;
+   if(o.pos===0||Math.sign(q)===Math.sign(o.pos)){const a=Math.abs(q);o.pos+=q;o.inSh+=a;o.inUsd+=a*per;o.inPx+=a*(px||0);q=0}
+   else{const a=Math.min(Math.abs(q),Math.abs(o.pos)),sg=Math.sign(q);o.pos+=sg*a;o.outSh+=a;o.outUsd+=a*per;o.outPx+=a*(px||0);q-=sg*a;
+    if(Math.abs(o.pos)<1e-9){o.d1=t.d;done.push(o);delete open[t.t]}}}});
+ return done.map(o=>{const L=o.side==='Long',pl=L?o.outUsd-o.inUsd:o.inUsd-o.outUsd;
+  return{t:o.t,side:o.side,d0:o.d0,d1:o.d1,days:Math.round((o.d1-o.d0)/864e5),sh:o.inSh,entry:o.noPx?null:o.inPx/o.inSh,exit:o.noPx?null:o.outPx/o.outSh,cost:o.inUsd,pl,r:o.inUsd?pl/o.inUsd*100:null}})}
 
 /* ---- state, maths ---- */
-let B=null,st={book:'Technology',range:'All',hide:{}};
-const inRange=(S,rg)=>{if(!S.length)return S;const end=S[S.length-1].d,days=rg==='1W'?7:rg==='1M'?31:0;if(!days)return S;
- const s=new Date(end-days*864e5);const i=Math.max(0,S.findIndex(r=>r.d>=s)-1);return S.slice(i)};
+let B=null,st={book:'Technology',range:'YTD',hide:{},allClosed:false};
+const RNG=[['1W','1W'],['1M','1M'],['6M','6M'],['YTD','YTD'],['1Y','1Y'],['All','All time']];
+const rStart=(end,rg)=>{const d=new Date(end);if(rg==='1W')d.setDate(d.getDate()-7);else if(rg==='1M')d.setMonth(d.getMonth()-1);
+ else if(rg==='6M')d.setMonth(d.getMonth()-6);else if(rg==='1Y')d.setFullYear(d.getFullYear()-1);else if(rg==='YTD')return new Date(end.getFullYear()-1,11,31);else return null;return d};
+/* the slice runs from the last close on or before the period start, so a 1M return is NAV today over NAV a month ago */
+const inRange=(S,rg)=>{if(!S.length)return S;const s=rStart(S[S.length-1].d,rg);if(!s)return S;const i=S.findIndex(r=>r.d>s);return i<=0?S:S.slice(i-1)};
+/* a period is shown only once the book is old enough to have a full one; YTD in the launch year runs from the start */
+const avail=(S,rg)=>{if(!S.length)return false;if(rg==='All'||rg==='YTD')return true;return S[0].d<=rStart(S[S.length-1].d,rg)};
+const availFrom=(S,rg)=>{const d=new Date(S[0].d);if(rg==='6M')d.setMonth(d.getMonth()+6);else if(rg==='1Y')d.setFullYear(d.getFullYear()+1);else if(rg==='1M')d.setMonth(d.getMonth()+1);else d.setDate(d.getDate()+7);return d};
 const ret=(S,k)=>{const v=S.filter(r=>ok(r[k])&&r[k]>0);return v.length<2?null:(v[v.length-1][k]/v[0][k]-1)*100};
 const diff=(a,b)=>ok(a)&&ok(b)?a-b:null;
 function stats(S){const v=S.filter(r=>ok(r.nav));if(v.length<4)return null;const rs=[];
@@ -645,7 +730,7 @@ function stats(S){const v=S.filter(r=>ok(r.nav));if(v.length<4)return null;const
 /* ---- drawing ---- */
 const LINES=()=>{const ink=getComputedStyle(document.body).color;return[{k:'nav',n:'Tech Pod',c:ink,w:2.5},{k:'b1',n:B.b1,c:'#8A9099',dash:'6 5',w:2},{k:'b2',n:B.b2,c:'#B6BBC2',dash:'2 4',w:2}]};
 function drawChart(){const box=$('#chart');if(!box||!box.clientWidth||!B)return;const W=box.clientWidth,H=box.clientHeight,S=inRange(B.S,st.range),ALL=LINES(),L=ALL.filter(s=>!st.hide[s.k]);
- $('#legend').innerHTML=ALL.map(s=>`<button type="button" class="lg" data-k="${s.k}" aria-pressed="${!st.hide[s.k]}" ${s.k==='nav'?'disabled':''} title="${s.k==='nav'?'':'Show or hide'}"><i style="border-top:${s.dash?'2px dashed':'3px solid'} ${s.c}"></i>${esc(s.n)} <b class="${cls(ret(S,s.k))}" style="margin-left:4px">${pct(ret(S,s.k))}</b></button>`).join('')+(S.length>1?`<span class="note">Book range: ${pct(Math.min(...S.map(r=>(r.nav/S[0].nav-1)*100)))} to ${pct(Math.max(...S.map(r=>(r.nav/S[0].nav-1)*100)))}</span>`:'');
+ $('#legend').innerHTML=ALL.map(s=>`<button type="button" class="lg" data-k="${s.k}" aria-pressed="${!st.hide[s.k]}" ${s.k==='nav'?'disabled':''} title="${s.k==='nav'?'':'Show or hide'}"><i style="border-top:${s.dash?'2px dashed':'3px solid'} ${s.c}"></i>${esc(s.n)} <b class="${cls(ret(S,s.k))}" style="margin-left:4px">${pct(ret(S,s.k))}</b></button>`).join('');
  const old=box.querySelector('svg');if(old)old.remove();const has=S.length>1;$('#chartEmpty').hidden=has;if(!has)return;
  const val=(r,k,b)=>(r[k]/b-1)*100,vals=[0];L.forEach(s=>{const b=S.find(r=>ok(r[s.k]))?.[s.k];if(b)S.forEach(r=>ok(r[s.k])&&vals.push(val(r,s.k,b)))});
  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo||1)*.12;lo-=pad;hi+=pad;
@@ -666,7 +751,6 @@ function render(){if(!B)return;const fic=st.book==='FIC';$('#ficView').hidden=!f
  const set=(id,txt,v)=>{const e=$(id);e.textContent=txt;e.classList.remove('pos','neg');if(cls(v))e.classList.add(cls(v))};
  set('#hTech',pct(B.ret),B.ret);set('#hTechVs',pts(diff(B.ret,s1)).replace(' pts',''),diff(B.ret,s1));
  set('#kNav',usd(B.nav));$('#kNavC').textContent=`Book started ${fdd(B.start)}`;
- set('#kRet',pct(B.ret),B.ret);$('#kRetC').textContent=`vs. ${B.b1} ${pts(diff(B.ret,s1))} · ${B.b2} ${pts(diff(B.ret,s2))}`;
  set('#kToday',usd(B.today,true),B.today);$('#kTodayC').textContent=`${pct(B.todayPct)} of NAV`;
  const L=B.P.filter(p=>p.w>0),Sh=B.P.filter(p=>p.w<0),wl=L.reduce((a,p)=>a+p.w,0),ws=-Sh.reduce((a,p)=>a+p.w,0),net=wl-ws,gross=wl+ws,bnet=B.P.reduce((a,p)=>a+p.w*(p.beta??1),0);
  set('#kNet',pct(net),net);$('#kNetC').textContent=`gross ${pctN(gross)} · beta-adj. ${pct(bnet)}`;
@@ -677,8 +761,12 @@ function render(){if(!B)return;const fic=st.book==='FIC';$('#ficView').hidden=!f
   ['Largest long',bl?`${esc(bl.t)} ${pctN(bl.w)}${lim(0,B.lim.long)}`:'—'],['Largest short',bs?`${esc(bs.t)} ${pctN(-bs.w)}${lim(0,B.lim.short)}`:'—'],['Top five, share of NAV',`${pctN(top5)}${lim(0,B.lim.top5)}`],
   ['Positions in the green',withPl.length?`${wins} of ${withPl.length}`:'—'],['Unrealized P&L',usd(B.unreal,true),cls(B.unreal)]];
  $('#expRows').innerHTML=E.map(([l,v,c])=>`<div class="mrow"><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('');
+ if(!avail(B.S,st.range))st.range='All';
+ $('#rng').innerHTML=RNG.map(([r,l])=>{const a=avail(B.S,r);
+  return `<button type="button" data-r="${r}" aria-pressed="${st.range===r}" ${a?'':`disabled title="Available from ${availFrom(B.S,r).toLocaleDateString('en-US',{month:'short',year:'numeric'})}"`}>${r==='All'?'All':l}</button>`}).join('');
  const R=inRange(B.S,st.range),k=stats(R),rr=ret(R,'nav'),rb1=ret(R,'b1'),rb2=ret(R,'b2');
- $('#riskNote').textContent=k?`Daily NAV, ${k.n} trading days · ${st.range==='All'?'since start':'last '+st.range}`:'Not enough history yet';
+ $('#kRetL').textContent=`Return · ${(RNG.find(x=>x[0]===st.range)||['','All time'])[1]}`;
+ set('#kRet',pct(rr),rr);$('#kRetC').textContent=`vs. ${B.b1} ${pts(diff(rr,rb1))} · ${B.b2} ${pts(diff(rr,rb2))}`;
  const rows=[['Return',pct(rr),cls(rr)],[`vs. ${B.b1}`,pts(diff(rr,rb1)),cls(diff(rr,rb1))],[`vs. ${B.b2}`,pts(diff(rr,rb2)),cls(diff(rr,rb2))],['Volatility (ann.)',k?pctN(k.vol):'—'],['Sharpe (rf 0%)',k&&ok(k.sharpe)?(k.n>=60?k.sharpe.toFixed(2):'<span class="note">after 60 days</span>'):'—'],['Max drawdown',k?pct(k.dd):'—',k&&k.dd<0?'neg':''],[`Beta vs. ${B.b1}`,k&&ok(k.beta)?k.beta.toFixed(2):'—']];
  $('#riskTbl').innerHTML=`<tbody>${rows.map(([l,v,c])=>`<tr><td>${l}</td><td class="n ${c||''}" style="font-weight:600">${v}</td></tr>`).join('')}</tbody>`;
  const ord=[...L.sort((a,b)=>b.w-a.w),...Sh.sort((a,b)=>a.w-b.w)];
@@ -686,7 +774,40 @@ function render(){if(!B)return;const fic=st.book==='FIC';$('#ficView').hidden=!f
  const by={};B.P.forEach(p=>{const s=p.sector||'Other';by[s]=by[s]||{g:0,n:0};by[s].g+=Math.abs(p.w);by[s].n+=p.w});
  const ks=Object.entries(by).sort((a,b)=>b[1].g-a[1].g),mx=Math.max(1,...ks.map(k=>k[1].g));
  $('#bars').innerHTML=ks.map(([s,v])=>`<div class="barrow"><span>${esc(s)}</span><span class="track"><i style="width:${(v.g/mx*100).toFixed(1)}%"></i></span><b style="text-align:right" class="${cls(v.n)}">${pct(v.n)}</b></div>`).join('');
- drawChart();spark()}
+ closed();drawChart();spark();tmap()}
+
+/* ---- sizing map: squarified treemap of |% of NAV|, plus free cash ---- */
+function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
+ const worst=(row,s)=>{const sum=row.reduce((a,r)=>a+r.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(s*s*mx/(sum*sum),sum*sum/(s*s*mn))};
+ while(rest.length){const s=Math.min(w,h);let row=[rest[0]],i=1;
+  while(i<rest.length&&worst(row.concat(rest[i]),s)<=worst(row,s)){row.push(rest[i]);i++}
+  const sum=row.reduce((a,r)=>a+r.a,0);
+  if(w>=h){const rw=sum/h;let yy=y;row.forEach(r=>{const rh=r.a/rw;out.push({...r,x,y:yy,w:rw,h:rh});yy+=rh});x+=rw;w-=rw}
+  else{const rh=sum/w;let xx=x;row.forEach(r=>{const cw=r.a/rh;out.push({...r,x:xx,y,w:cw,h:rh});xx+=cw});y+=rh;h-=rh}
+  rest=rest.slice(i)}
+ return out}
+const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-t)+parseInt(b.substr(i+1,2),16)*t).toString(16).padStart(2,'0')).join('');
+function tmap(){const box=$('#tmap');if(!box||!box.clientWidth||!B)return;const W=box.clientWidth,H=box.clientHeight;
+ const pos=B.P.filter(p=>ok(p.w)&&p.w!==0),gross=pos.reduce((a,p)=>a+Math.abs(p.w),0),cash=Math.max(0,100-gross),mxw=Math.max(...pos.map(p=>Math.abs(p.w)),1);
+ const items=pos.map(p=>({p,v:Math.abs(p.w)}));if(cash>0.05)items.push({cash:true,v:cash});
+ const tot=items.reduce((a,r)=>a+r.v,0);items.sort((a,b)=>b.v-a.v).forEach(r=>r.a=r.v/tot*W*H);
+ const R=squarify(items,0,0,W,H);
+ box.innerHTML=R.map(r=>{const m=Math.min(r.w,r.h),fs=Math.max(11,Math.min(30,m/4.2)),show=r.w>=34&&r.h>=24,sub=r.w>=58&&r.h>=44;
+  const st=`left:${(r.x/W*100).toFixed(3)}%;top:${(r.y/H*100).toFixed(3)}%;width:${(r.w/W*100).toFixed(3)}%;height:${(r.h/H*100).toFixed(3)}%`;
+  if(r.cash)return`<div class="tm cash" style="${st}" title="Free cash · ${pctN(r.v)} of NAV"><b style="font-size:${fs}px">Cash</b>${sub?`<span style="font-size:${Math.max(11,fs*.5)}px">${pctN(r.v)} · not invested</span>`:''}</div>`;
+  const p=r.p,L=p.w>0,t=.25+.75*Math.sqrt(Math.abs(p.w)/mxw),bg=L?mix('#DDF0E5','#0F7A45',t):mix('#FBE1E4','#B80F1D',t),fg=t>.55?'#FFFFFF':'#121417';
+  return`<div class="tm" style="${st};background:${bg};color:${fg}" title="${esc(p.t)} · ${esc(p.side)} · ${pctN(Math.abs(p.w))} of NAV${ok(p.plp)?' · P&L '+pct(p.plp):''}">${show?`<b style="font-size:${fs}px">${esc(p.t)}</b>`:''}${sub?`<span style="font-size:${Math.max(11,fs*.5)}px">${pctN(Math.abs(p.w))}</span>`:''}</div>`}).join('');
+ const nl=pos.filter(p=>p.w>0).length,ns=pos.length-nl;
+ $('#tmNote').textContent=`${nl} long · ${ns} short · ${pctN(gross)} gross · ${pctN(cash)} cash`;
+ $('#tmKey').innerHTML=`<span><i style="background:#3E9A6A"></i>Long</span><span><i style="background:#D4505B"></i>Short</span><span><i style="background:repeating-linear-gradient(135deg,#F4F5F7 0 4px,#DADDE2 4px 8px)"></i>Cash</span>`}
+
+/* ---- closed positions ---- */
+function closed(){const C=(B.C||[]).filter(c=>c.pl>0&&ok(c.r)).sort((a,b)=>b.r-a.r),n=C.length,lim=10,show=st.allClosed?C:C.slice(0,lim);
+ const fx=t=>/:/.test(t),pxs=(v,t)=>ok(v)?(fx(t)?'':'$')+v.toFixed(2):'—';
+ const real=C.reduce((a,c)=>a+c.pl,0);
+ $('#closedNote').innerHTML=n?`${n} closed ${n===1?'winner':'winners'} · <b class="pos">${usd(real,true)}</b> realized`:'';
+ $('#closedBody').innerHTML=n?show.map(c=>`<tr><td><b>${esc(c.t)}</b></td><td><span class="chip ${c.side==='Long'?'long':'short'}">${c.side}</span></td><td class="d">${fdd(c.d0,false)}</td><td class="d">${fdd(c.d1,false)}</td><td class="n">${c.sh.toLocaleString('en-US')}</td><td class="n">${pxs(c.entry,c.t)}</td><td class="n">${pxs(c.exit,c.t)}</td><td class="n">${usd(c.cost)}</td><td class="n ${cls(c.pl)}">${usd(c.pl,true)}</td><td class="n ${cls(c.r)}" style="font-weight:700">${pct(c.r)}</td></tr>`).join(''):`<tr><td colspan="10" class="note">No closed winners yet.</td></tr>`;
+ const mb=$('#closedMore');mb.hidden=n<=lim;mb.textContent=st.allClosed?'Show the top 10':`Show all ${n} closed winners`}
 
 /* Mondays with no general meeting (NYU 2026-27 calendar: winter break, Presidents Day, spring break, summer).
    The homepage skips these and shows the next real meeting. Update each academic year. */
@@ -707,16 +828,21 @@ function events(){const row=e=>`<tr><td class="d">${fd(e[1],false)}</td><td><b>$
 
 const slug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const personCard=([n,r])=>`<div class="person"><span class="av" aria-hidden="true">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2))}<img src="team/${slug(n)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><b>${esc(n)}</b><span class="note">${esc(r)}</span></span></div>`;
-function team(){
- $('[data-view="team"]').style.setProperty('--n',Math.min(EXEC.length,7));
- $('#exec').innerHTML=EXEC.map(personCard).join('');
- $('#pms').innerHTML=PMS.map(personCard).join('');
- $('#advisors').innerHTML=ADVISORS.map(personCard).join('');
- $('#seniorAdvisors').innerHTML=SENIOR_ADVISORS.map(personCard).join('');
-}
+function research(){const L=RESEARCH.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('#rEmpty').hidden=L.length>0;$('#rGrid').hidden=!L.length;const F=$('#rFilter');
+ const pods=[...new Set(L.map(r=>r.pod).filter(Boolean))];F.hidden=pods.length<2;
+ if(pods.length>1)F.innerHTML=['All',...pods].map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${(st.rpod||'All')===p}">${esc(p)}</button>`).join('');
+ const show=L.filter(r=>!st.rpod||st.rpod==='All'||r.pod===st.rpod);
+ const tick=s=>s==='Short'?'<svg width="22" height="18" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0 L12 0 L6 10 Z" fill="#C4101F"/></svg>':s==='Long'?'<svg width="22" height="18" viewBox="0 0 12 10" aria-hidden="true"><path d="M6 0 L12 10 L0 10 Z" fill="#1A4CD8"/></svg>':'';
+ $('#rGrid').innerHTML=show.map(r=>{const tag=r.file?'a':'div',href=r.file?` href="${esc(r.file)}" target="_blank" rel="noopener"`:'';
+  return `<${tag} class="rcard2"${href}><div class="rtop"><span class="rmark"><b>${esc(r.ticker||'—')}</b>${tick(r.side)}</span>${r.exchange?`<span class="ex">${esc(r.exchange)}</span>`:''}</div>
+  <div class="rbody"><span class="label">${esc(r.pod||'')}${r.side?' · '+esc(r.side):''}</span><h3>${esc(r.title||r.company||'')}${r.ticker&&r.exchange?` <span style="color:var(--mute);font-weight:600">(${esc(r.exchange)}: ${esc(r.ticker)})</span>`:''}</h3>${r.summary?`<p>${esc(r.summary)}</p>`:''}
+  <div class="rmeta"><span>${fd(r.date)}${r.authors?' · '+esc(r.authors):''}</span>${r.file?'<span class="go">Read the report →</span>':''}</div></div></${tag}>`}).join('')}
+function team(){$('#exec').innerHTML=EXEC.map(personCard).join('');$('[data-view="team"]').style.setProperty('--n',Math.min(EXEC.length,7));$('#pms').innerHTML=PMS.map(personCard).join('');$('#advisors').innerHTML=ADVISORS.map(personCard).join('')}
 
 $('#bookSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.book=b.dataset.book;$$('#bookSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('#rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.range=b.dataset.r;$$('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#closedMore').addEventListener('click',()=>{st.allClosed=!st.allClosed;closed()});
+$('#rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.range=b.dataset.r;$$('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('button.lg');if(!b||b.disabled)return;st.hide[b.dataset.k]=!st.hide[b.dataset.k];drawChart()});
 
 const pubBase=()=>{const m=SHEET_PUB.match(/\/spreadsheets\/d\/e\/([^/?#]+)/);return m?`https://docs.google.com/spreadsheets/d/e/${m[1]}/pub`:''};
@@ -739,14 +865,14 @@ async function refresh(){let src=null,nb=null;try{src=await load()}catch(e){}
  else if(!B||!B.live){const c=store.get('scm-live');let cb=null;try{cb=c&&build({...c,live:false})}catch(e){}B=sane(cb)?cb:build(SNAP)}
  render()}
 
-const VIEWS=['home','portfolios','programs','events','team','join'],TITLES={portfolios:'Portfolios',programs:'Programs',events:'Events',team:'Team',join:'Join'};
+const VIEWS=['home','portfolios','research','programs','events','team','join'],TITLES={programs:'Programs',portfolios:'Portfolios',research:'Research',events:'Events',team:'Team',join:'Join'};
 const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.title=v==='home'?'Stern Capital Management':TITLES[v]+' | Stern Capital Management';
  $$('.nav a[data-to]').forEach(a=>a.dataset.to===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- window.scrollTo(0,0);requestAnimationFrame(()=>{drawChart();spark()})};
+ window.scrollTo(0,0);requestAnimationFrame(()=>{drawChart();spark();tmap()})};
 window.addEventListener('hashchange',route);
-const ro=new ResizeObserver(()=>{drawChart();spark()});['#chart','#spTech'].forEach(s=>ro.observe($(s)));
+const ro=new ResizeObserver(()=>{drawChart();spark();tmap()});['#chart','#spTech','#tmap'].forEach(s=>ro.observe($(s)));
 /* Ranked: hedge funds first, then banks. Firms without a logo file are listed by name under the Events grid. */
 const FIRMS=[['Citadel','citadel'],['Millennium','millennium'],['Point72','point72'],['Tudor Investment Corp.','tudor'],['Davidson Kempner','davidsonkempner'],['BlueCrest Capital','bluecrest'],['3G Capital','3gcapital'],['Moelis','moelis'],['UBS','ubs'],['Citi','citi'],['Piper Sandler','pipersandler'],['Shenkman Capital','shenkman'],['Luxor Capital Group','luxor'],['Janus','janus'],['Salomon Brothers / LTCM','salomon'],['Jones Hill Capital','joneshill'],['Tenebrist Global','tenebrist'],['Atlantic Investment Mgmt.','atlantic'],['Chatham Financial','chatham'],['U.N. Joint Staff Pension Fund','unjspf']];
 const LOGO_FILES=Object.fromEntries(['citadel','millennium','point72','tudor','davidsonkempner','bluecrest','3gcapital','moelis','ubs','citi','pipersandler','shenkman'].map(s=>[s,'logos/'+s+'.png']));
@@ -759,7 +885,8 @@ const renderFirms=()=>{const withL=FIRMS.filter(hasLogo),rest=FIRMS.filter(f=>!h
  $('#firmsMore').textContent=withL.length&&rest.length?'Also: '+rest.map(f=>f[0]).join(' · '):''};
 renderFirms();
 
-events();team();route();refresh();if(pubBase())setInterval(refresh,60000);
+$('#rFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rpod=b.dataset.p;research()});
+events();team();research();route();refresh();if(pubBase())setInterval(refresh,60000);
 }
 
 </script>

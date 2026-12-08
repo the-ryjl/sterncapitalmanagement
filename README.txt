@@ -1,14 +1,15 @@
 STERN CAPITAL MANAGEMENT WEBSITE
 
 Upload everything in this folder to the site's host, keeping the folders as they are:
-  index.html            the whole site (Home, Portfolios, Events, Team, Join)
+  index.html            the whole site (Home, Portfolios, Research, Programs, Events, Team, Join)
+  research/             PDFs of published research (create it when the first report goes up)
   logos/                firm logos for the "Speakers, members and alumni come from" wall
   team/                 headshots (see team/README.txt)
   about.html, team.html, events.html, ...   forwarders so old links land on the right section
 
 The old site is plain HTML pages, so the same host or GitHub Pages both work.
-The research.sterncapitalmanagement.org subdomain is separate; point it at the
-new site or retire it in the domain's DNS settings.
+The research.sterncapitalmanagement.org subdomain is separate; the Research page replaces it,
+so point it at the new site (#research) or retire it in the domain's DNS settings.
 
 LIVE PORTFOLIO DATA
 The Portfolios page and the homepage card read the "SCM Tech Pod Book" Google Sheet
@@ -23,5 +24,7 @@ Team: EXEC, PMS, ADVISORS lists. Photos: team/first-last.jpg (e.g. team/stacy-di
   The Team grid is laid out for 6 board members, 1 PM and 4 advisors; if those counts
   change, the bottom row's column slots need adjusting (comment in the CSS says where).
 Events: the EVENTS list (newest first). A future-dated event shows under Upcoming.
+Research: the RESEARCH list. Drop the PDF in research/ and add one entry (an example is in the comment above it).
+  Until the list has an entry, the page shows a 'first write-ups are in progress' panel.
 Meetings: MEETING_OFF lists break weeks with no Monday meeting. Update each year.
 Firm logos: add a PNG to logos/ and its slug to LOGO_FILES.
