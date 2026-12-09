@@ -176,28 +176,15 @@ details.loader summary{cursor:pointer;padding:16px 20px;font-weight:700;min-heig
 .rrow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .rrow .t{font-size:20px;font-weight:700;line-height:1.3;color:var(--ink);text-decoration:none}
 .rrow .t:hover{text-decoration:underline}
-.people{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:32px 20px}
-@media (max-width:1240px){.people{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:640px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
-.person{display:flex;flex-direction:column;gap:14px;min-width:0}
-.duo{padding-block:clamp(96px,9vw,144px) 80px}
-.duo-adv{margin-top:56px}
-.duo-link{display:inline-block;margin-top:20px;font-weight:700;text-decoration:none}
-.vsep{display:none}
-@media (min-width:1241px){
- /* One column per board member (--n, set from EXEC). Bottom row uses the same columns:
-    PM in 1, divider in 2, advisors in 3-6. Re-check these slots if the PM or advisor count changes. */
- #exec{grid-template-columns:repeat(var(--n,7),minmax(0,1fr))}
- .duo{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));column-gap:20px}
- .duo-pm,.duo-adv,.duo .people{display:contents}
- .duo .sec-h{align-self:end}
- .duo-pm>.sec-h{grid-column:1;grid-row:1}
- #pms>:nth-child(1){grid-column:1;grid-row:2}
- .duo-link{grid-column:1;grid-row:3}
- .vsep{display:block;grid-column:2;grid-row:1/4;justify-self:center;width:1px;background:var(--line2)}
- .duo-adv>.sec-h{grid-column:3/-1;grid-row:1}
- #advisors>:nth-child(1){grid-column:3;grid-row:2} #advisors>:nth-child(2){grid-column:4;grid-row:2} #advisors>:nth-child(3){grid-column:5;grid-row:2} #advisors>:nth-child(4){grid-column:6;grid-row:2}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:28px 20px}
+.team-group{padding-block:0 clamp(36px,5vw,64px)}
+.page-h + .team-group{padding-top:36px}
+.team-link{display:inline-block;font-weight:700;text-decoration:none}
+.person{display:flex;flex-direction:column;gap:14px;min-width:0;max-width:210px}
+@media (max-width:1100px){
+ .people{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
 }
+@media (max-width:640px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
 .av{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:clamp(30px,2.6vw,42px);font-weight:700;letter-spacing:-.02em;color:#B9BEC6}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .person b{font-size:16px;line-height:1.3}
@@ -524,28 +511,28 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 <section class="view" data-view="team" hidden>
   <div class="wrap">
     <div class="page-h">
-      <div><h1>SCM Executive Board</h1><p class="lead">Executive board, portfolio managers and faculty advisors.</p></div>
+      <h1>Our team</h1>
       <div class="card" style="padding:20px 22px;max-width:440px;display:flex;flex-direction:column;gap:12px">
         <span>Want 15 minutes with a board member about joining, recruiting or meetings?</span>
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a class="btn brand" href="mailto:scm@stern.nyu.edu?subject=Coffee%20chat">Request a coffee chat</a><span class="note">scm@stern.nyu.edu</span></span>
       </div>
     </div>
-    <div class="sec" style="padding-top:36px;padding-bottom:0">
-      <div class="sec-h exec-h" id="execH"><h2>Executive board</h2></div>
+    <section class="team-group" aria-labelledby="execH">
+      <div class="sec-h"><h2 id="execH">Executive board</h2></div>
       <div class="people" id="exec"></div>
-    </div>
-    <div class="duo">
-      <div class="duo-pm">
-        <div class="sec-h"><h2>Portfolio managers</h2></div>
-        <div class="people" id="pms"></div>
-        <a class="duo-link" href="#portfolios">See the book →</a>
-      </div>
-      <span class="vsep" aria-hidden="true"></span>
-      <div class="duo-adv">
-        <div class="sec-h"><h2>Advisory board</h2></div>
-        <div class="people" id="advisors"></div>
-      </div>
-    </div>
+    </section>
+    <section class="team-group" aria-labelledby="pmsH">
+      <div class="sec-h"><h2 id="pmsH">Portfolio managers</h2><a class="team-link" href="#portfolios">See the book →</a></div>
+      <div class="people" id="pms"></div>
+    </section>
+    <section class="team-group" aria-labelledby="advisorsH">
+      <div class="sec-h"><h2 id="advisorsH">Advisory board</h2></div>
+      <div class="people" id="advisors"></div>
+    </section>
+    <section class="team-group" aria-labelledby="seniorAdvisorsH">
+      <div class="sec-h"><h2 id="seniorAdvisorsH">Senior advisors</h2></div>
+      <div class="people" id="seniorAdvisors"></div>
+    </section>
   </div>
 </section>
 
@@ -649,7 +636,8 @@ const EVENTS=[
 const RESEARCH=[];
 const EXEC=[['Ryan Lee','President'],['Mukhammad Anvarkhonov','Vice President'],['Joey Mallozzi','Vice President'],['Stacy Dinh','Secretary'],['Kylie Osborne','Treasurer'],['Lillian Zawadskas','Director of Marketing']];
 const PMS=[['Nikita Makaed','PM, Equities']]; /* add ['Mukhammad Anvarkhonov','PM, Fixed Income & Credit'] when the FIC pod starts */
-const ADVISORS=[['Matthew Richardson','Chair, Finance Department, NYU Stern'],['Jeffrey Meli','Clinical Professor of Finance, NYU Stern'],['Gygmy Gonnot','Adjunct Professor of Finance, NYU Stern'],['Jonathan Renger','Senior Advisor, NYU Stern']];
+const ADVISORS=[['Matthew Richardson','Chair, Finance Department, NYU Stern'],['Jeffrey Meli','Clinical Professor of Finance, NYU Stern'],['Gygmy Gonnot','Adjunct Professor of Finance, NYU Stern']];
+const SENIOR_ADVISORS=[['Jonathan Renger','Senior Advisor, NYU Stern'],['Antony Pfaffle','Senior Advisor']];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ok=v=>v!=null&&isFinite(v);
@@ -856,7 +844,12 @@ function research(){const L=RESEARCH.slice().sort((a,b)=>String(b.date).localeCo
   return `<${tag} class="rcard2"${href}><div class="rtop"><span class="rmark"><b>${esc(r.ticker||'—')}</b>${tick(r.side)}</span>${r.exchange?`<span class="ex">${esc(r.exchange)}</span>`:''}</div>
   <div class="rbody"><span class="label">${esc(r.pod||'')}${r.side?' · '+esc(r.side):''}</span><h3>${esc(r.title||r.company||'')}${r.ticker&&r.exchange?` <span style="color:var(--mute);font-weight:600">(${esc(r.exchange)}: ${esc(r.ticker)})</span>`:''}</h3>${r.summary?`<p>${esc(r.summary)}</p>`:''}
   <div class="rmeta"><span>${fd(r.date)}${r.authors?' · '+esc(r.authors):''}</span>${r.file?'<span class="go">Read the report →</span>':''}</div></div></${tag}>`}).join('')}
-function team(){$('#exec').innerHTML=EXEC.map(personCard).join('');$('[data-view="team"]').style.setProperty('--n',Math.min(EXEC.length,7));$('#pms').innerHTML=PMS.map(personCard).join('');$('#advisors').innerHTML=ADVISORS.map(personCard).join('')}
+function team(){
+ $('#exec').innerHTML=EXEC.map(personCard).join('');
+ $('#pms').innerHTML=PMS.map(personCard).join('');
+ $('#advisors').innerHTML=ADVISORS.map(personCard).join('');
+ $('#seniorAdvisors').innerHTML=SENIOR_ADVISORS.map(personCard).join('');
+}
 
 $('#bookSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.book=b.dataset.book;$$('#bookSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 $('#closedMore').addEventListener('click',()=>{st.allClosed=!st.allClosed;closed()});

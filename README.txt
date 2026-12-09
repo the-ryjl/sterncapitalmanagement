@@ -19,10 +19,8 @@ If Google's published copy is still recalculating, the page keeps the last good 
 instead of showing blanks. The live feed only works on the real website, not in previews.
 
 EDITING (all in index.html, near the top of the script)
-Team: EXEC, PMS, ADVISORS lists. Photos: team/first-last.jpg (e.g. team/stacy-dinh.jpg);
+Team: EXEC, PMS, ADVISORS and SENIOR_ADVISORS lists. Photos: team/first-last.jpg (e.g. team/stacy-dinh.jpg);
   anyone without a photo shows initials. Square headshots, 300px or bigger.
-  The Team grid is laid out for 6 board members, 1 PM and 4 advisors; if those counts
-  change, the bottom row's column slots need adjusting (comment in the CSS says where).
 Events: the EVENTS list (newest first). A future-dated event shows under Upcoming.
 Research: the RESEARCH list. Drop the PDF in research/ and add one entry (an example is in the comment above it).
   Until the list has an entry, the page shows a 'first write-ups are in progress' panel.
