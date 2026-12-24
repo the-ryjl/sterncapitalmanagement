@@ -180,6 +180,23 @@ details.loader summary{cursor:pointer;padding:16px 20px;font-weight:700;min-heig
 .team-group{padding-block:0 clamp(36px,5vw,64px)}
 .page-h + .team-group{padding-top:36px}
 .team-link{display:inline-block;font-weight:700;text-decoration:none}
+.team-link:hover{text-decoration:underline}
+.directory{scroll-margin-top:60px}
+.directory .sec-h{align-items:center}
+.directory input{width:min(100%,300px);padding:10px 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line2)}
+.directory input:focus-visible,.directory summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.directory summary{cursor:pointer;font-size:21px;font-weight:700;padding:12px 18px;background:var(--panel)}
+.directory summary::marker{color:#172132}
+.directory h3{font-size:19px;margin:26px 0 12px}
+.directory .note{font-weight:500;margin-left:6px;font-size:15px}
+.directory ul{list-style:none;padding:0;margin:0;columns:4;column-gap:28px}
+.directory li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.directory [role=status]:not(.sr){margin-top:20px}
+.directory .verification{border-left:3px solid #172132;padding:4px 18px;margin-top:30px;color:var(--ink2);max-width:88ch}
+.verification h3{color:#172132;margin:0 0 8px}
+@media (max-width:900px){.directory ul{columns:3}}
+@media (max-width:660px){.directory ul{columns:2;column-gap:16px}.directory input{width:100%}}
+@media (max-width:380px){.directory ul{columns:1}}
 .person{display:flex;flex-direction:column;gap:14px;min-width:0;max-width:210px}
 @media (max-width:1100px){
  .people{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
@@ -511,7 +528,10 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
 <section class="view" data-view="team" hidden>
   <div class="wrap">
     <div class="page-h">
-      <h1>Our team</h1>
+      <div>
+        <h1>Our team</h1>
+        <a class="team-link" href="#members" style="margin-top:12px">View member directory ↓</a>
+      </div>
       <div class="card" style="padding:20px 22px;max-width:440px;display:flex;flex-direction:column;gap:12px">
         <span>Want 15 minutes with a board member about joining, recruiting or meetings?</span>
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><a class="btn brand" href="mailto:scm@stern.nyu.edu?subject=Coffee%20chat">Request a coffee chat</a><span class="note">scm@stern.nyu.edu</span></span>
@@ -532,6 +552,53 @@ footer.foot{background:var(--surface);border-top:1px solid var(--line);margin-to
     <section class="team-group" aria-labelledby="seniorAdvisorsH">
       <div class="sec-h"><h2 id="seniorAdvisorsH">Senior advisors</h2></div>
       <div class="people" id="seniorAdvisors"></div>
+    </section>
+    <section class="team-group directory" id="members" aria-labelledby="membersH">
+      <div class="sec-h">
+        <h2 id="membersH">Member directory</h2>
+        <input id="memberSearch" type="search" placeholder="Search by name" aria-label="Search members by name" autocomplete="off">
+      </div>
+      <details open>
+        <summary>Fall 2026</summary>
+        <!-- SCM Membership Registry. Keep names alphabetical within each group. -->
+        <div class="member-group">
+          <h3>Analyst Program <span class="note"></span></h3>
+          <ul>
+              <li>Anika Sharma</li>
+              <li>Atharv Mittal</li>
+              <li>Christopher Gregg</li>
+              <li>Darren Nguyen</li>
+              <li>David Maksin</li>
+              <li>Joseph Lee</li>
+              <li>Kendall Burke</li>
+              <li>Kunal Arora</li>
+              <li>Kyle Ozgun</li>
+              <li>Lucy Yang</li>
+              <li>Melody Zuo</li>
+              <li>Nick Yang</li>
+              <li>Oscar Li</li>
+              <li>Patrick Tesoriero</li>
+              <li>Saketh Pamidipati</li>
+              <li>Toby Liu</li>
+              <li>Vedant Sacheedran</li>
+          </ul>
+        </div>
+        <div class="member-group">
+          <h3>General members <span class="note"></span></h3>
+          <ul>
+              <li>Alan Chen</li>
+              <li>Anisha Kusunam</li>
+              <li>Kyle Zheng</li>
+              <li>Quang Dinh</li>
+              <li>Ziao Li</li>
+          </ul>
+        </div>
+        <p id="memberStatus" role="status" class="sr"></p>
+      </details>
+      <div class="verification">
+        <h3>Membership verification</h3>
+        <p>This is Stern Capital Management’s official Fall 2026 roster. General membership and analyst positions are distinct. If a name or role on LinkedIn or a résumé doesn’t match this roster, please treat the claim as unverified. For confirmation or corrections, email <a href="mailto:scm@stern.nyu.edu?subject=Fall%202026%20membership%20verification">scm@stern.nyu.edu</a>.</p>
+      </div>
     </section>
   </div>
 </section>
@@ -850,6 +917,26 @@ function team(){
  $('#pms').innerHTML=PMS.map(personCard).join('');
  $('#advisors').innerHTML=ADVISORS.map(personCard).join('');
  $('#seniorAdvisors').innerHTML=SENIOR_ADVISORS.map(personCard).join('');
+ const search=$('#memberSearch'),status=$('#memberStatus');
+ function filterMembers(){
+  const query=search.value.trim().toLowerCase();
+  let total=0;
+  for(const group of $$('#members .member-group')){
+   const names=group.querySelectorAll('li');
+   let count=0;
+   for(const name of names){
+    name.hidden=!name.textContent.toLowerCase().includes(query);
+    if(!name.hidden)count++;
+   }
+   group.hidden=!count;
+   group.querySelector('.note').textContent=query?count+' of '+names.length:String(count);
+   total+=count;
+  }
+  status.classList.toggle('sr',total>0);
+  status.textContent=total?total+(total===1?' member':' members'):'No matching names. Check the spelling or contact us below.';
+ }
+ search.addEventListener('input',()=>{$('#members details').open=true;filterMembers()});
+ filterMembers();
 }
 
 $('#bookSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.book=b.dataset.book;$$('#bookSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
@@ -878,11 +965,16 @@ async function refresh(){let src=null,nb=null;try{src=await load()}catch(e){}
  render()}
 
 const VIEWS=['home','portfolios','research','programs','events','team','join'],TITLES={programs:'Programs',portfolios:'Portfolios',research:'Research',events:'Events',team:'Team',join:'Join'};
-const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+const route=()=>{const directory=location.hash==='#members';
+ let v=directory?'team':location.hash.slice(1);if(!VIEWS.includes(v))v='home';
  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.title=v==='home'?'Stern Capital Management':TITLES[v]+' | Stern Capital Management';
  $$('.nav a[data-to]').forEach(a=>a.dataset.to===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- window.scrollTo(0,0);requestAnimationFrame(()=>{drawChart();spark();tmap()})};
+ if(directory){
+  $('#members details').open=true;
+  $('#members').scrollIntoView();
+ }else window.scrollTo(0,0);
+ requestAnimationFrame(()=>{drawChart();spark();tmap()})};
 window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{drawChart();spark();tmap()});['#chart','#spTech','#tmap'].forEach(s=>ro.observe($(s)));
 /* Ranked: hedge funds first, then banks. Firms without a logo file are listed by name under the Events grid. */
